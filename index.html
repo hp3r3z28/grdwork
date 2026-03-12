@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groundwork — Construction Lead Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: #fb923c; color: #0e0c0a; }
+
+    :root {
+      --orange: #fb923c;
+      --orange-dark: #ea580c;
+      --bg: #0e0c0a;
+      --bg2: #0a0805;
+      --text: #f5f0eb;
+      --muted: rgba(255,255,255,0.4);
+      --border: rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Ticker ── */
+    .ticker-wrap {
+      border-top: 1px solid rgba(251,146,60,0.2);
+      border-bottom: 1px solid rgba(251,146,60,0.2);
+      background: rgba(251,146,60,0.04);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 60px;
+      animation: ticker 38s linear infinite;
+    }
+    .ticker-item {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      flex-shrink: 0;
+    }
+    .ticker-dot { color: var(--orange); margin-right: 10px; }
+
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.05em;
+    }
+    .logo span { color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+    .nav-btn {
+      font-size: 13px;
+      padding: 8px 20px;
+      border-radius: 6px;
+      border: 1px solid rgba(251,146,60,0.4);
+      background: rgba(251,146,60,0.08);
+      color: var(--orange);
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Barlow', sans-serif;
+      transition: opacity 0.2s;
+    }
+    .nav-btn:hover { opacity: 0.8; }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 48px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 4px;
+      background: rgba(251,146,60,0.1);
+      border: 1px solid rgba(251,146,60,0.25);
+      margin-bottom: 28px;
+    }
+    .badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--orange);
+      animation: pulse 2s ease infinite;
+    }
+    .badge span {
+      font-size: 11px; color: var(--orange);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; letter-spacing: 0.12em;
+    }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 64px;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+    h1 .accent { color: var(--orange); }
+
+    .hero-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.65;
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+
+    /* ── Waitlist Form ── */
+    .form-row {
+      display: flex;
+      gap: 10px;
+      max-width: 440px;
+    }
+    .email-input {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 14px 18px;
+      font-size: 14px;
+      outline: none;
+      font-family: 'Barlow', sans-serif;
+      transition: border-color 0.2s;
+    }
+    .email-input:focus { border-color: rgba(251,146,60,0.4); }
+    .email-input::placeholder { color: rgba(255,255,255,0.25); }
+    .submit-btn {
+      padding: 14px 24px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      color: #0e0c0a;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .submit-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+    .form-note { font-size: 12px; color: rgba(255,255,255,0.2); margin-top: 10px; }
+
+    .success-msg {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: rgba(74,222,128,0.08);
+      border: 1px solid rgba(74,222,128,0.25);
+      border-radius: 8px;
+      max-width: 440px;
+      animation: fadeIn 0.4s ease;
+    }
+    .success-msg .check { font-size: 20px; }
+    .success-msg .title { font-size: 14px; font-weight: 600; color: #4ade80; }
+    .success-msg .sub { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+    /* ── App Preview ── */
+    .preview-window {
+      background: #0e0c0a;
+      border: 1px solid rgba(251,146,60,0.15);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+    }
+    .preview-toolbar {
+      background: #080604;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot-r { width:10px;height:10px;border-radius:50%;background:#ff5f57; }
+    .dot-y { width:10px;height:10px;border-radius:50%;background:#febc2e; }
+    .dot-g { width:10px;height:10px;border-radius:50%;background:#28c840; }
+    .preview-url {
+      flex: 1; text-align: center;
+      font-size: 11px; color: rgba(255,255,255,0.2);
+      font-family: 'Courier New', monospace;
+    }
+    .preview-body { padding: 16px; }
+    .lead-card-preview {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 14px; margin-bottom: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+    }
+    .lead-card-preview:last-child { margin-bottom: 0; }
+    .lead-meta { display:flex;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap; }
+    .lead-sub { font-size:10px;color:var(--orange);font-family:'Courier New',monospace;font-weight:700; }
+    .lead-badge { font-size:9px;padding:1px 6px;border-radius:3px;background:rgba(251,146,60,0.12);border:1px solid rgba(251,146,60,0.3);color:var(--orange);font-family:'Courier New',monospace; }
+    .lead-time { font-size:10px;color:rgba(255,255,255,0.2);margin-left:auto; }
+    .lead-title { font-size:12px;color:rgba(255,255,255,0.7);line-height:1.4; }
+
+    /* ── Stats Bar ── */
+    .stats-bar {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 48px;
+    }
+    .stats-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 20px;
+    }
+    .stat {
+      text-align: center; padding: 0 20px;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-val {
+      font-size: 36px; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; color: var(--orange); line-height: 1;
+    }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 6px; line-height: 1.4; }
+
+    /* ── Sections ── */
+    section { max-width: 1100px; margin: 0 auto; padding: 80px 48px; }
+
+    .section-eyebrow {
+      font-size: 11px; color: var(--orange);
+      letter-spacing: 0.18em;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; margin-bottom: 12px;
+    }
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; line-height: 0.95;
+      letter-spacing: -0.01em;
+    }
+    h2 .accent { color: var(--orange); }
+
+    /* ── How it works ── */
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 52px; }
+    .step {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 32px 28px;
+    }
+    .step-num {
+      font-size: 11px; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; color: var(--orange);
+      letter-spacing: 0.15em; margin-bottom: 16px;
+    }
+    .step-icon { font-size: 28px; margin-bottom: 16px; }
+    .step h3 {
+      font-size: 20px; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; margin-bottom: 12px; letter-spacing: 0.02em;
+    }
+    .step p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.65; }
+
+    /* ── Who it's for ── */
+    .for-section {
+      background: rgba(251,146,60,0.04);
+      border-top: 1px solid rgba(251,146,60,0.1);
+      border-bottom: 1px solid rgba(251,146,60,0.1);
+      padding: 72px 48px;
+    }
+    .for-inner { max-width: 1100px; margin: 0 auto; }
+    .for-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 48px; }
+    .for-card {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 18px 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); border-radius: 10px;
+    }
+    .for-icon { font-size: 22px; flex-shrink: 0; }
+    .for-label {
+      font-size: 14px; font-weight: 700;
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.04em; margin-bottom: 4px;
+    }
+    .for-desc { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.5; }
+
+    /* ── Testimonials ── */
+    .testimonials { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 48px; }
+    .testi {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px 24px;
+    }
+    .stars { color: var(--orange); font-size: 14px; letter-spacing: 2px; margin-bottom: 14px; }
+    .testi-quote {
+      font-size: 14px; color: rgba(255,255,255,0.6);
+      line-height: 1.7; margin-bottom: 18px; font-style: italic;
+    }
+    .testi-name {
+      font-size: 12px; color: rgba(255,255,255,0.3);
+      font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.06em;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 72px 48px; text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .cta-section h2 { font-size: 56px; margin-bottom: 16px; }
+    .cta-section p { font-size: 16px; color: rgba(255,255,255,0.45); margin-bottom: 36px; line-height: 1.6; }
+    .cta-form { display: flex; gap: 10px; max-width: 420px; margin: 0 auto; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 16px; letter-spacing: 0.05em;
+    }
+    .footer-logo span { color: var(--orange); }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 12px; color: rgba(255,255,255,0.2); text-decoration: none; }
+
+    /* ── Animations ── */
+    @keyframes pulse  { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    .fade-up { animation: fadeUp 0.6s ease both; }
+    .fade-up-2 { animation: fadeUp 0.6s ease 0.15s both; }
+    .fade-up-3 { animation: fadeUp 0.6s ease 0.3s both; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links a { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 40px 20px; gap: 40px; }
+      h1 { font-size: 44px; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .steps, .for-grid, .testimonials { grid-template-columns: 1fr; }
+      section { padding: 48px 20px; }
+      .for-section { padding: 48px 20px; }
+      .cta-section { padding: 48px 20px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+      .cta-form { flex-direction: column; }
+      .form-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="logo">GROUND<span>WORK</span></div>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#who">Who it's for</a>
+      <button class="nav-btn" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Join Waitlist</button>
+    </div>
+  </nav>
+
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="fade-up">
+      <div class="badge">
+        <div class="badge-dot"></div>
+        <span>NOW IN BETA · <span id="count">47</span> CONTRACTORS ON WAITLIST</span>
+      </div>
+
+      <h1>FIND CONTRACTORS<br><span class="accent">BEFORE</span> THEY<br>FIND YOUR<br>COMPETITOR.</h1>
+
+      <p class="hero-sub">Groundwork monitors Reddit 24/7 for contractors actively looking for software, frustrated with their current tools, or ready to switch. Get the lead, get there first.</p>
+
+      <div id="waitlist">
+        <div class="form-row" id="form1">
+          <input class="email-input" type="email" placeholder="your@email.com" id="email1" />
+          <button class="submit-btn" onclick="handleSubmit('email1','success1','form1','count')">JOIN WAITLIST</button>
+        </div>
+        <div class="success-msg" id="success1">
+          <span class="check">✓</span>
+          <div><div class="title">You're on the list!</div><div class="sub">We'll email you when Groundwork is ready.</div></div>
+        </div>
+        <p class="form-note">No credit card. No spam. Early access pricing for waitlist members.</p>
+      </div>
+    </div>
+
+    <!-- App preview -->
+    <div class="fade-up-2">
+      <div class="preview-window">
+        <div class="preview-toolbar">
+          <div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>
+          <div class="preview-url">groundwork.io/leads</div>
+        </div>
+        <div class="preview-body">
+          <div class="lead-card-preview">
+            <svg width="36" height="36" style="flex-shrink:0;transform:rotate(-90deg)">
+              <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2.5"/>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#fb923c" stroke-width="2.5" stroke-dasharray="85 999" stroke-linecap="round"/>
+              <text x="18" y="22" text-anchor="middle" fill="#fb923c" font-size="9" font-weight="800" font-family="monospace" transform="rotate(90,18,18)">97</text>
+            </svg>
+            <div style="flex:1;min-width:0">
+              <div class="lead-meta"><span class="lead-sub">r/Contractor</span><span class="lead-badge">HIGH</span><span class="lead-time">4 min ago</span></div>
+              <div class="lead-title">Done with Buildertrend. What are you guys actually using for job costing?</div>
+            </div>
+          </div>
+          <div class="lead-card-preview">
+            <svg width="36" height="36" style="flex-shrink:0;transform:rotate(-90deg)">
+              <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2.5"/>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#fb923c" stroke-width="2.5" stroke-dasharray="76 999" stroke-linecap="round"/>
+              <text x="18" y="22" text-anchor="middle" fill="#fb923c" font-size="9" font-weight="800" font-family="monospace" transform="rotate(90,18,18)">86</text>
+            </svg>
+            <div style="flex:1;min-width:0">
+              <div class="lead-meta"><span class="lead-sub">r/HVAC</span><span class="lead-badge">HIGH</span><span class="lead-time">41 min ago</span></div>
+              <div class="lead-title">What CRM are HVAC companies your size using? 6 techs, residential focus</div>
+            </div>
+          </div>
+          <div class="lead-card-preview">
+            <svg width="36" height="36" style="flex-shrink:0;transform:rotate(-90deg)">
+              <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2.5"/>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="66 999" stroke-linecap="round"/>
+              <text x="18" y="22" text-anchor="middle" fill="#eab308" font-size="9" font-weight="800" font-family="monospace" transform="rotate(90,18,18)">79</text>
+            </svg>
+            <div style="flex:1;min-width:0">
+              <div class="lead-meta"><span class="lead-sub">r/roofing</span><span class="lead-badge" style="border-color:rgba(234,179,8,0.3);background:rgba(234,179,8,0.1);color:#eab308">MED</span><span class="lead-time">2 hr ago</span></div>
+              <div class="lead-title">Insurance restoration jobs — how do you track supplement approvals?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat"><div class="stat-val">7</div><div class="stat-label">Construction subreddits monitored</div></div>
+      <div class="stat"><div class="stat-val">24/7</div><div class="stat-label">Always-on scanning</div></div>
+      <div class="stat"><div class="stat-val">AI</div><div class="stat-label">Intent scoring on every post</div></div>
+      <div class="stat"><div class="stat-val">&lt;5min</div><div class="stat-label">From post to alert in your inbox</div></div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <section id="how">
+    <div style="text-align:center">
+      <div class="section-eyebrow">HOW IT WORKS</div>
+      <h2 style="font-size:48px">THREE STEPS TO YOUR<br><span class="accent">NEXT CUSTOMER</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step fade-up">
+        <div class="step-num">01</div>
+        <div class="step-icon">🎯</div>
+        <h3>SET YOUR KEYWORDS</h3>
+        <p>Tell Groundwork what you sell. Estimating software, project management, CRM, scheduling — whatever fits your product.</p>
+      </div>
+      <div class="step fade-up-2">
+        <div class="step-num">02</div>
+        <div class="step-icon">◈</div>
+        <h3>WE SCAN, YOU SLEEP</h3>
+        <p>Groundwork monitors 7 construction subreddits around the clock, scoring every post for buyer intent using AI.</p>
+      </div>
+      <div class="step fade-up-3">
+        <div class="step-num">03</div>
+        <div class="step-icon">✦</div>
+        <h3>REPLY AND WIN</h3>
+        <p>Get alerted the moment a high-intent lead appears. One click generates a genuine, helpful reply — no marketing fluff.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it's for -->
+  <div class="for-section" id="who">
+    <div class="for-inner">
+      <div style="text-align:center">
+        <div class="section-eyebrow">WHO IT'S FOR</div>
+        <h2 style="font-size:44px">BUILT FOR COMPANIES THAT<br><span class="accent">SELL TO CONTRACTORS</span></h2>
+      </div>
+      <div class="for-grid">
+        <div class="for-card"><div class="for-icon">🏗️</div><div><div class="for-label">CONSTRUCTION SOFTWARE</div><div class="for-desc">Project management, estimating, scheduling, accounting</div></div></div>
+        <div class="for-card"><div class="for-icon">🔧</div><div><div class="for-label">FIELD SERVICE PLATFORMS</div><div class="for-desc">Dispatch, invoicing, CRM for trades businesses</div></div></div>
+        <div class="for-card"><div class="for-icon">📋</div><div><div class="for-label">INSURANCE & COMPLIANCE</div><div class="for-desc">Surety bonds, workers comp, contractor licensing tools</div></div></div>
+        <div class="for-card"><div class="for-icon">💳</div><div><div class="for-label">PAYMENTS & FINANCING</div><div class="for-desc">Contractor payments, client financing, payroll</div></div></div>
+        <div class="for-card"><div class="for-icon">📦</div><div><div class="for-label">MATERIALS & SUPPLY</div><div class="for-desc">Building materials, equipment rental, supply chain</div></div></div>
+        <div class="for-card"><div class="for-icon">📱</div><div><div class="for-label">APPS & INTEGRATIONS</div><div class="for-desc">Any SaaS product with a contractor customer base</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <section>
+    <div style="text-align:center">
+      <div class="section-eyebrow">EARLY FEEDBACK</div>
+      <h2 style="font-size:44px">WHAT PEOPLE ARE SAYING</h2>
+    </div>
+    <div class="testimonials">
+      <div class="testi"><div class="stars">★★★★★</div><p class="testi-quote">"I've been manually searching Reddit for leads for months. This would save me 2 hours a week easily."</p><div class="testi-name">SALES REP, CONSTRUCTION SAAS</div></div>
+      <div class="testi"><div class="stars">★★★★★</div><p class="testi-quote">"The AI reply feature is what gets me. That's the hard part — knowing what to say without sounding like you're selling."</p><div class="testi-name">FOUNDER, FIELD SERVICE PLATFORM</div></div>
+      <div class="testi"><div class="stars">★★★★★</div><p class="testi-quote">"We sell to roofers and HVAC companies. The niche focus is exactly what we need — not another generic lead tool."</p><div class="testi-name">HEAD OF GROWTH, CONTRACTOR CRM</div></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>STOP MISSING<br><span class="accent">HOT LEADS.</span></h2>
+    <p>Join <span id="count2">47</span> companies already on the waitlist.<br>Early access members get 3 months free.</p>
+    <div class="cta-form" id="form2">
+      <input class="email-input" type="email" placeholder="your@email.com" id="email2" />
+      <button class="submit-btn" onclick="handleSubmit('email2','success2','form2','count2')">JOIN WAITLIST</button>
+    </div>
+    <div class="success-msg" id="success2" style="margin:0 auto">
+      <span class="check">✓</span>
+      <div><div class="title">You're on the list!</div><div class="sub">We'll be in touch soon.</div></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">GROUND<span>WORK</span></div>
+    <div class="footer-copy">© 2025 Groundwork · Construction Lead Intelligence</div>
+    <div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </footer>
+
+  <script>
+    // Ticker
+    const items = [
+      'r/Contractor · "Done with Buildertrend. What are you guys actually using?"',
+      'r/roofing · "Anyone else struggling to track supplement approvals?"',
+      'r/HVAC · "What CRM are HVAC companies your size using?"',
+      'r/GeneralContractor · "Subcontractor scheduling is killing me"',
+      'r/Plumbing · "Best way to track service calls for a 2-truck operation?"',
+      'r/Construction · "Anyone switched from QuickBooks to something construction-specific?"',
+      'r/HomeImprovement · "How are small remodelers handling estimates in 2025?"',
+    ];
+    const track = document.getElementById('ticker');
+    [...items, ...items].forEach(item => {
+      const span = document.createElement('span');
+      span.className = 'ticker-item';
+      span.innerHTML = `<span class="ticker-dot">●</span>${item}`;
+      track.appendChild(span);
+    });
+
+    // Waitlist counter
+    let count = 47;
+
+    function handleSubmit(inputId, successId, formId, countId) {
+      const email = document.getElementById(inputId).value;
+      if (!email.includes('@')) {
+        document.getElementById(inputId).style.borderColor = 'rgba(255,100,100,0.5)';
+        return;
+      }
+      document.getElementById(formId).style.display = 'none';
+      document.getElementById(successId).style.display = 'flex';
+      count++;
+      document.querySelectorAll('[id^="count"]').forEach(el => el.textContent = count);
+    }
+  </script>
+</body>
+</html>
